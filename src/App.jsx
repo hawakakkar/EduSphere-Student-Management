@@ -11,7 +11,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
 
         <Route path="./pages/login" element={<Login />} />
-        <Route path="./pages/signup" element={<SignUp />} />
+        <Route path="/pages/SignUp" element={<SignUp />} />
         <Route
           path="*"
           element={<h1 className="non-found"> 404 - Page Not Found</h1>}
