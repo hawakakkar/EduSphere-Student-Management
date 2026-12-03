@@ -6,16 +6,24 @@ import { ShieldCheck } from 'lucide-react';
 import logo from '../../assets/37178.png'
 import { FaMicrosoft, FaApple } from 'react-icons/fa';
 import { User, Mail, ArrowRight } from 'lucide-react';
-
-export default function SignUp() {
+   export default function SignUpForm(){
     // Check fullName
     const [fullname, setfullname] = useState('');
     const pattern = /^[A-za-z\u0600-\u06FF\s]*$/;
     const [err, seterr] = useState(false);
     const change = (event) => {
-        const value = event.target.value
+        const value = event.target.value;
         pattern.test(value) ? setfullname(value) : null;
         pattern.test(value) ? (setfullname(value), seterr(false)) : seterr(true)
+    }
+    // Check Email
+    const[Email, setEmail] = useState('');
+    const patternEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const [errEmail, setErremail] = useState(false);
+    const ChangeEmail =(event)=>{
+        const emailValue = event.target.value;
+        setEmail(emailValue);
+        patternEmail.test(emailValue) ? setErremail(false) : setErremail(true);
     }
     const [nameerr, setnameerr] = useState('');
     return (
@@ -57,15 +65,17 @@ export default function SignUp() {
                     <input type="text" placeholder='Full Name' value={fullname} onChange={change} className='text-[#082050] ml-4 focus:placeholder:text-transparent focus:outline-0' />
                 </div>
                 {
-                    err ? <p className='text-xs text-red-600 ml-10'>invalid full-Name</p> : null
+                    err ? <p className='text-xs text-red-600 ml-10'>Invalid full-Name</p> : null
                 }
 
                 <div className='bg-white rounded-3xl flex flex-row p-1 w-[80%] mb-1 mx-auto '>
-                    <Mail size={18} className='ml-2' />
-                    <input type="text" placeholder='Email Address' className='text-[#082050] ml-4  focus:placeholder:text-transparent focus:outline-0'
+                    <Mail size={18} className='ml-2'/>
+                    <input type="text" placeholder='Email Address'  value={Email} onChange={ChangeEmail} className='text-[#082050] ml-4  focus:placeholder:text-transparent focus:outline-0'
                     />
                 </div>
-               
+               {
+                errEmail? <p className='text-xs text-red-500 ml-10'>Invalid Email</p>:null
+               }
                 <PasswordInput />
 
             </div>
@@ -112,8 +122,9 @@ export default function SignUp() {
                 <p className='text-[#082050] text-[15px]'>Already have an account?</p>
                 <p className='text-[#082050] font-bold p-2'>Sign in</p>
             </div>
-
-
         </div>
+
+        
     );
+
 }

@@ -17,7 +17,7 @@ export default function SignUp(){
             <div className="text-[#082050] text-3xl text-center justify-center items-center ml-3 mt-3">|</div>
             {/* Second */}
             <div className="flex flex-row items-center justify-center ml-5">
-                <Heart size={25} className="text-[#082050] mr-2"/>
+                <Heart size={30} className="text-[#082050] mr-2"/>
                 <div>
                     <h2 className="text-[#082050] font-bold text-xl">Powered by Your Name</h2>
                 </div>
