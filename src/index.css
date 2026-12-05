@@ -31,3 +31,9 @@ select {
 a {
   text-decoration: none;
 }
+
+.hex-glow {
+  opacity: 0.12;
+  animation: hexLight 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 0px #082050);
+}

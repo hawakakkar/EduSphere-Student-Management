@@ -1,57 +1,12 @@
-import { useEffect, useState } from "react";
-
-import campus from "../../assets/Hero-images/campus.jpg";
-import library from "../../assets/Hero-images/library.jpg";
-import smartLearning from "../../assets/Hero-images/smartLearning.jpg";
-import studentLife from "../../assets/Hero-images/studentLife.jpg";
-import teachers from "../../assets/Hero-images/teachers.jpg";
-
 import {
   ArrowRight,
   Play,
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Heart,
-  GraduationCap,
   Users,
+  GraduationCap,
   BookOpen,
   TrendingUp,
   Stars,
 } from "lucide-react";
-
-const slides = [
-  {
-    title: "Our Campus",
-    subtitle: "Build Your Future",
-    footer: "Modern Campus, Better Learning",
-    image: campus,
-  },
-  {
-    title: "Library",
-    subtitle: "Knowledge Hub",
-    footer: "Discover Knowledge Every Day",
-    image: library,
-  },
-  {
-    title: "Student Life",
-    subtitle: "Be Part of Us",
-    footer: "Create Your Best Memories",
-    image: studentLife,
-  },
-  {
-    title: "Smart Learning",
-    subtitle: "Online & Offline",
-    footer: "Learn Without Limits",
-    image: smartLearning,
-  },
-  {
-    title: "Our Teachers",
-    subtitle: "Expert Guidance",
-    footer: "Learn From The Best",
-    image: teachers,
-  },
-];
 
 const statistics = [
   { number: "10K+", label: "Happy Students", icon: Users },
@@ -68,25 +23,6 @@ const avatars = [
 ];
 
 export default function Hero() {
-  const [active, setActive] = useState(0);
-
-  // Automatic slider
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % slides.length);
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const nextSlide = () => {
-    setActive((prev) => (prev + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    setActive((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
   return (
     <section
       id="home"
@@ -126,7 +62,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="#features"
+              href="#feature"
               className="group inline-flex items-center gap-3 text-sm font-semibold text-white"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/70 transition group-hover:bg-white group-hover:text-[#082050]">
@@ -157,132 +93,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT 3D CAROUSEL */}
-        <div className="relative mt-8 min-w-0 lg:mt-0">
-          <div className="relative mx-auto h-[430px] w-full max-w-[850px] sm:h-[500px] lg:h-[540px]">
-            <div className="absolute inset-0 [perspective:1400px]">
-              {slides.map((slide, index) => {
-                let offset = index - active;
-
-                if (offset > 2) offset -= slides.length;
-                if (offset < -2) offset += slides.length;
-
-                const distance = Math.abs(offset);
-
-                const scale = distance === 0 ? 1 : distance === 1 ? 0.87 : 0.74;
-
-                const opacity =
-                  distance === 0 ? 1 : distance === 1 ? 0.88 : 0.7;
-
-                return (
-                  <div
-                    key={slide.title}
-                    onClick={() => setActive(index)}
-                    className={`absolute left-1/2 top-1/2 w-[250px] cursor-pointer overflow-hidden rounded-[22px] border border-white/60 shadow-[0_15px_50px_rgba(0,0,0,0.4)] transition-all duration-700 ease-in-out sm:w-[290px] lg:w-[330px] ${
-                      offset !== 0 ? "hidden md:block" : ""
-                    }`}
-                    style={{
-                      height: "min(450px, 88%)",
-                      transform: `translate(-50%, -50%) translateX(${offset * 165}px) scale(${scale}) rotateY(${
-                        offset * -10
-                      }deg)`,
-                      opacity,
-                      zIndex: 10 - distance,
-                      filter:
-                        distance === 0 ? "brightness(1)" : "brightness(0.8)",
-                    }}
-                  >
-                    {/* Card Image */}
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-
-                    {/* Card Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#082050]/40 via-transparent to-[#082050]/80" />
-
-                    {/* Card Header */}
-                    <div className="absolute left-0 right-0 top-0 flex items-center justify-between p-5 text-white">
-                      <div>
-                        <div className="flex items-center gap-2 text-lg font-bold">
-                          <MapPin size={23} />
-                          {slide.title}
-                        </div>
-                        <p className="mt-1 pl-8 text-xs text-white/90">
-                          {slide.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Card Footer */}
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/40 bg-[#082050]/45 p-4 text-white shadow-xl backdrop-blur-xl">
-                      <div className="flex items-center gap-3">
-                        <GraduationCap size={30} />
-                        <p className="max-w-[160px] text-xs font-medium leading-5">
-                          {slide.footer}
-                        </p>
-                      </div>
-
-                      {offset === 0 && (
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/80">
-                          <ArrowRight size={21} />
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Thumbnail Navigation */}
-          <div className="relative z-30 mx-auto -mt-2 flex max-w-[740px] items-center justify-between gap-2 rounded-full border border-white/40 bg-white/15 px-3 py-3 shadow-xl backdrop-blur-xl sm:px-5">
-            <button
-              onClick={prevSlide}
-              aria-label="Previous slide"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 transition hover:bg-white hover:text-[#082050]"
-            >
-              <ChevronLeft size={25} />
-            </button>
-
-            <div className="flex flex-1 items-center justify-around gap-1 sm:gap-3">
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.title}
-                  onClick={() => setActive(index)}
-                  className="group flex min-w-0 flex-col items-center gap-1"
-                >
-                  <span
-                    className={`h-12 w-12 overflow-hidden rounded-full border-2 transition-all duration-300 sm:h-14 sm:w-14 ${
-                      active === index
-                        ? "scale-110 border-[#0953CB] shadow-[0_0_18px_#38A5FF]"
-                        : "border-white/50 group-hover:border-white"
-                    }`}
-                  >
-                    <img
-                      src={slide.image}
-                      alt={slide.title}
-                      className="h-full w-full object-cover"
-                    />
-                  </span>
-
-                  <span className="hidden text-[10px] font-semibold text-white sm:block">
-                    {slide.title}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <button
-              onClick={nextSlide}
-              aria-label="Next slide"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/40 transition hover:bg-white hover:text-[#082050]"
-            >
-              <ChevronRight size={25} />
-            </button>
-          </div>
-        </div>
+        {/* RIGHT SIDE - BACKGROUND ONLY */}
+        <div className="hidden lg:block" />
       </div>
 
       {/* STATISTICS BAR */}
