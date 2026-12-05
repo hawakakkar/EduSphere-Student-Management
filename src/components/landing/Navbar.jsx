@@ -132,7 +132,7 @@ export default function Navbar() {
 
           {isLoggedIn ? (
             <Link
-              to="/dashboard"
+              to="/pages/Dashboard"
               className="rounded-full bg-[#082050] px-5 py-2 text-sm font-bold text-white shadow-md transition hover:bg-[#0b2c68]"
             >
               Dashboard
@@ -140,7 +140,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link
-                to="./pages/Login"
+                to="/pages/login"
                 className="login-btn rounded-full border border-white/60 bg-[#082050] px-4 py-2 text-sm font-bold text-[#fff] shadow-sm transition hover:bg-[#0b2c68]"
               >
                 Login
